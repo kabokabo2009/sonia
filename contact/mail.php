@@ -81,10 +81,11 @@ if ($errors) {
 }
 
 // ─── 設定 ───
-$owner_email = 'info@example.com';   // 管理者の受信アドレス
-$from_email  = 'noreply@example.com';   // ★送信元（サーバーのドメインアドレス）
+$site_host   = strtolower(preg_replace('/[^A-Za-z0-9.\-]/', '', $_SERVER['SERVER_NAME'] ?? 'localhost'));
+$owner_email = 'contact.sonia.staff@gmail.com';                        // 管理者の受信アドレス
+$from_email  = 'noreply@' . preg_replace('/^www\./', '', $site_host);  // ★送信元（公開するドメインのアドレスを自動で使用）
 $site_name   = '素二愛 Sonia 公式';
-$site_url    = 'https://example.com/';
+$site_url    = "https://{$site_host}/";
 
 // ─── エンコード関数 ───
 // 件名をUTF-8 Base64でエンコード（文字化け防止）
@@ -137,7 +138,7 @@ $body2 = <<<HTML
   <hr style="border:none;border-top:1px solid #ddd;margin:24px 0;">
   <p style="color:#888;font-size:12px;">
     {$site_name}<br>
-    <a href="{$site_url}" style="color:#E8849A;">{$site_url}</a><br><br>
+    <a href="{$site_url}" style="color:#6d5bb5;">{$site_url}</a><br><br>
     ※このメールは自動送信です。このアドレスへの返信は受け付けておりません。
   </p>
 </body>
