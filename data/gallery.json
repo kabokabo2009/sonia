@@ -1,21 +1,19 @@
 [
   {
+    "type": "photo",
+    "category": "Artist Photo",
+    "title": "Artist Photo 2026",
+    "src": "images/gallery/photo-01-2.webp",
+    "images": [
+      "images/gallery/photo-01.webp"
+    ]
+  },
+  {
     "type": "movie",
     "category": "Music Video",
     "title": "ネイルのうた (Music Video)",
     "youtube": "",
     "video": "movie/nail-no-uta.mp4",
     "thumb": "images/gallery/nail-thumb.jpg"
-  },
-  {
-    "type": "photo",
-    "category": "Artist Photo",
-    "title": "Artist Photo 2026",
-    "src": "images/gallery/photo-01.webp",
-    "images": [
-      "images/gallery/photo-01.webp",
-      "images/gallery/photo-03.webp",
-      "images/gallery/photo-05.webp"
-    ]
   }
 ]
