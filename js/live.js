@@ -24,7 +24,6 @@
           ${meta ? `<p class="live-meta">${meta}</p>` : ''}
         </div>
         <div class="live-act">
-          ${!past && l.ticket ? `<a class="ticket-btn" href="${esc(l.ticket)}" target="_blank" rel="noopener">Ticket${arrow}</a>` : ''}
           <span class="live-more">Detail${arrow}</span>
         </div>
       </li>`;

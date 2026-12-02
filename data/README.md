@@ -16,12 +16,12 @@
 | image | 詳細ページに載せる画像（任意。例：`images/news/xxx.jpg`） |
 | links | 詳細ページ下に出すボタン（任意）。`[{ "label": "Live detail", "url": "live/detail/?id=1" }]` |
 | url | 外部リンク（body が無いときだけ使われ、別タブで開きます） |
-| link | ページ内リンク（body が無いときだけ使われます。例：`#live`） |
+| link | ページ内リンク（body が無いときだけ使われます。例：`#schedule`） |
 
 body も url も link も無い場合は、クリックできない一行になります。
-トップには最初の5件が表示され、それ以上は「View all」で開きます。
+トップには新しい順に5件が表示されます。「View all」から開くニュース一覧ページ（news/）には全件が10件ずつ表示され、10件を超えると 2, 3, 4… とページが自動で増えます。
 
-## live.json
+## live.json（スケジュール）
 
 | 項目 | 内容 |
 | --- | --- |
@@ -31,13 +31,21 @@ body も url も link も無い場合は、クリックできない一行にな�
 | area / venue | エリア / 会場名 |
 | venueUrl | 会場サイトのURL（任意。会場名がリンクになります） |
 | address | 会場住所（任意） |
-| open / start | 開場 / 開演 |
-| price | 料金 |
+| open / start / close | 開場 / 開演 / 終演（close は任意） |
+| cast | 出演者（任意） |
+| price | 料金（改行は `\n`） |
 | ticket | チケットURL（無ければボタンは出ません） |
 | detail | 詳細ページの本文（任意。改行は `\n`） |
 | image | フライヤー画像（任意。例：`images/live/xxx.jpg`） |
 
 日付が過ぎた公演は自動で「Past」に移動し、詳細ページには「Finished」と表示されます。
+
+## 本文の中にリンクを入れる
+
+news.json の body と live.json の detail / price / address では、次の書き方でリンクになります。
+
+- `[表示する文字](URL)` … 文字がリンクになります。例：`[Scheduleページ](live/detail/?id=1)`、`[プロフィール](#profile)`
+- `https://` から始まるURLをそのまま書くと、自動でリンクになります（別タブで開きます）
 
 ## gallery.json
 

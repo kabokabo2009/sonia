@@ -52,7 +52,22 @@
 
   if (modal) $$('[data-close]', modal).forEach(el => el.addEventListener('click', closeModal));
 
-  const text = s => esc(s).replace(/\n/g, '<br>');
+  const anchor = (label, url) => {
+    const ext = /^https?:/.test(url);
+    return `<a href="${esc(path(url))}"${ext ? ' target="_blank" rel="noopener"' : ''}>${esc(label)}</a>`;
+  };
+
+  const text = s => {
+    const str = String(s);
+    let out = '';
+    let last = 0;
+    str.replace(/\[([^\]\n]+)\]\(([^)\s]+)\)|https?:\/\/[^\s<>"']+/g, (m, label, url, i) => {
+      out += esc(str.slice(last, i)) + (label ? anchor(label, url) : anchor(m, m));
+      last = i + m.length;
+      return m;
+    });
+    return (out + esc(str.slice(last))).replace(/\n/g, '<br>');
+  };
 
   window.site = {
     root,

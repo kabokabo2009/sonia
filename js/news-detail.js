@@ -36,7 +36,7 @@
     const next = list[i - 1];
     pager.innerHTML = `
       ${next ? `<a class="pager-link is-next" href="?id=${next.id}"><small>Newer</small><span>${esc(next.title)}</span></a>` : '<span></span>'}
-      <a class="pager-back" href="${esc(path('#news'))}">Back to News</a>
+      <a class="pager-back" href="${esc(path('news/'))}">Back to News</a>
       ${prev ? `<a class="pager-link is-prev" href="?id=${prev.id}"><small>Older</small><span>${esc(prev.title)}</span></a>` : '<span></span>'}`;
   }).catch(notFound);
 })();

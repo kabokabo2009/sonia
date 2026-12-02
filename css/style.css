@@ -172,6 +172,7 @@ em {
 .modal-yt,
 .modal-count,
 .live-table dt,
+.pagination-num,
 .pager-link small,
 .pager-back {
   font-family: var(--label);
@@ -1038,11 +1039,6 @@ a.news-link:hover .news-arrow {
   gap: 16px;
 }
 
-.live-act .ticket-btn {
-  position: relative;
-  z-index: 2;
-}
-
 .live-more {
   display: inline-flex;
   align-items: center;
@@ -1191,8 +1187,49 @@ a.news-link:hover .news-arrow {
   pointer-events: none;
 }
 
-.page-gallery .tabs {
+.page-gallery .tabs,
+.page-news .tabs {
   margin-bottom: 40px;
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  margin-top: 64px;
+}
+
+.pagination:empty {
+  display: none;
+}
+
+.pagination-nums {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.pagination-num {
+  display: grid;
+  place-items: center;
+  min-width: 40px;
+  height: 40px;
+  padding: 0 8px;
+  font-size: var(--fs-m);
+  color: var(--dim);
+  border: 1px solid transparent;
+  transition: color 0.4s, border-color 0.4s;
+}
+
+.pagination-num:hover {
+  color: var(--cream);
+}
+
+.pagination-num.is-current {
+  color: var(--violet);
+  border-color: var(--violet);
 }
 
 .profile-body {
@@ -1603,6 +1640,18 @@ a.news-link:hover .news-arrow {
   margin-top: 40px;
 }
 
+.article-body a {
+  color: var(--violet);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  word-break: break-all;
+  transition: opacity 0.3s var(--ease);
+}
+
+.article-body a:hover {
+  opacity: 0.6;
+}
+
 .article-links {
   display: flex;
   flex-wrap: wrap;
@@ -1654,6 +1703,7 @@ a.news-link:hover .news-arrow {
 
 .live-table a {
   border-bottom: 1px solid var(--violet);
+  word-break: break-all;
 }
 
 .pager {
@@ -2004,7 +2054,7 @@ a.news-link:hover .news-arrow {
   .live-act {
     flex-direction: row;
     align-items: center;
-    justify-content: space-between;
+    justify-content: flex-end;
   }
 
   .gallery-grid {

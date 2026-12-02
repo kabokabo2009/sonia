@@ -1,14 +1,14 @@
 'use strict';
 
 (() => {
-  const { $, esc, pad, path, paragraphs, toDate, today, WEEK, arrow, getJSON } = window.site;
+  const { $, esc, text, pad, path, paragraphs, toDate, today, WEEK, arrow, getJSON } = window.site;
   const box = $('.js-article');
   const pager = $('.js-pager');
   const id = Number(new URLSearchParams(location.search).get('id'));
 
   const notFound = () => {
-    box.innerHTML = '<p class="empty">公演情報が見つかりませんでした。</p>';
-    document.title = 'Live｜素二愛 Sonia OFFICIAL WEB SITE';
+    box.innerHTML = '<p class="empty">スケジュールが見つかりませんでした。</p>';
+    document.title = 'Schedule｜素二愛 Sonia OFFICIAL WEB SITE';
   };
 
   getJSON('data/live.json').then(items => {
@@ -23,9 +23,10 @@
     const rows = [
       ['Area', l.area],
       ['Venue', l.venue ? (l.venueUrl ? `<a href="${esc(l.venueUrl)}" target="_blank" rel="noopener">${esc(l.venue)}</a>` : esc(l.venue)) : ''],
-      ['Address', esc(l.address || '')],
-      ['Time', [l.open ? `OPEN ${esc(l.open)}` : '', l.start ? `START ${esc(l.start)}` : ''].filter(Boolean).join(' / ')],
-      ['Price', esc(l.price || '')]
+      ['Address', text(l.address || '')],
+      ['Time', [l.open ? `OPEN ${esc(l.open)}` : '', l.start ? `START ${esc(l.start)}` : '', l.close ? `CLOSE ${esc(l.close)}` : ''].filter(Boolean).join(' / ')],
+      ['Cast', text(l.cast || '')],
+      ['Price', text(l.price || '')]
     ].filter(r => r[1]).map(([k, v]) => `<div><dt>${k}</dt><dd>${k === 'Area' ? esc(v) : v}</dd></div>`).join('');
 
     box.innerHTML = `
@@ -47,7 +48,7 @@
     const next = list[i + 1];
     pager.innerHTML = `
       ${prev ? `<a class="pager-link is-next" href="?id=${prev.id}"><small>Prev</small><span>${esc(prev.title)}</span></a>` : '<span></span>'}
-      <a class="pager-back" href="${esc(path('#live'))}">Back to Live</a>
+      <a class="pager-back" href="${esc(path('#schedule'))}">Back to Schedule</a>
       ${next ? `<a class="pager-link is-prev" href="?id=${next.id}"><small>Next</small><span>${esc(next.title)}</span></a>` : '<span></span>'}`;
   }).catch(notFound);
 })();
